@@ -1,0 +1,9 @@
+{
+  "id": "obsidian-wechat-essence",
+  "name": "Obsidian Wechat Essence",
+  "description": "微信精华消息魔法代码块",
+  "author": "coymaple",
+
+  "minAppVersion": "0.11.0",
+  "version": "0.0.1"
+}

@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "es2019",
+    "module": "commonjs",
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "moduleResolution": "node",
+    "ignoreDeprecations":"6.0",
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*.ts", "types.d.ts"]
+}
