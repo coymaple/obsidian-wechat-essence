@@ -1,7 +1,7 @@
 {
   "name": "obsidian-wechat-essence",
   "version": "0.0.1",
-  "description": "微信精华消息魔法代码块",
+  "description": "obsidian微信精华消息魔法代码块",
   "main": "lib/main.js",
   "license": "MIT",
   "scripts": {

@@ -20,6 +20,10 @@ export default class WeChatEssencePlugin extends Plugin {
     parseArrayOrObject(lines: string[], i: number, baseIndent: number, parent: any, key: string): number;
     parseObjectBody(lines: string[], i: number, baseIndent: number, obj: any): number;
     parseArrayItems(lines: string[], i: number, itemIndent: number, arr: any[]): number;
+    parseBlockScalar(lines: string[], i: number, baseIndent: number, mode: string): {
+        value: string;
+        nextIndex: number;
+    };
     parseScalar(val: string): any;
     triggerAIAnalysis(data: WechatEssenceData, el: HTMLElement): void;
     onunload(): void;

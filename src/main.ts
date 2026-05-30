@@ -84,7 +84,8 @@ export default class WeChatEssencePlugin extends Plugin {
 
           // 消息气泡
           const bubble = row.createDiv({ cls: 'wechat-bubble' });
-          bubble.createDiv({ cls: 'wechat-content', text: msg.content });
+          const contentEl = bubble.createDiv({ cls: 'wechat-content' });
+          contentEl.innerHTML = this.renderContent(msg.content);
         });
 
         // 5. 添加 AI 分析按钮
@@ -191,6 +192,15 @@ export default class WeChatEssencePlugin extends Plugin {
   font-size: 0.95em;
   line-height: 1.5;
   white-space: pre-wrap;
+  word-break: break-all;
+  overflow-wrap: break-word;
+}
+.wechat-content a {
+  color: var(--link-color, #1890ff);
+  text-decoration: underline;
+}
+.wechat-content a:hover {
+  color: var(--link-color-hover, #40a9ff);
 }
 .wechat-ai-btn {
   width: 100%;
@@ -288,6 +298,11 @@ export default class WeChatEssencePlugin extends Plugin {
           lastKey = null;
           i++;
           i = this.parseArrayOrObject(lines, i, indent + 2, obj, key);
+        } else if (val === '|' || val === '>') {
+          lastKey = key;
+          const result = this.parseBlockScalar(lines, i + 1, indent + 2, val);
+          obj[key] = result.value;
+          i = result.nextIndex;
         } else {
           lastKey = key;
           obj[key] = this.parseScalar(val);
@@ -356,6 +371,11 @@ export default class WeChatEssencePlugin extends Plugin {
               subLastKey = null;
               i++;
               i = this.parseArrayOrObject(lines, i, subIndent + 2, item, subKey);
+            } else if (subVal === '|' || subVal === '>') {
+              subLastKey = subKey;
+              const result = this.parseBlockScalar(lines, i + 1, subIndent + 2, subVal);
+              item[subKey] = result.value;
+              i = result.nextIndex;
             } else {
               subLastKey = subKey;
               item[subKey] = this.parseScalar(subVal);
@@ -378,6 +398,34 @@ export default class WeChatEssencePlugin extends Plugin {
       }
     }
     return i;
+  }
+
+  parseBlockScalar(lines: string[], i: number, baseIndent: number, mode: string): { value: string; nextIndex: number } {
+    const parts: string[] = [];
+    while (i < lines.length) {
+      const line = lines[i];
+      const trimmed = line.trim();
+      if (trimmed === '') {
+        if (mode === '>') parts.push('');
+        i++;
+        continue;
+      }
+      if (trimmed.startsWith('#')) { i++; continue; }
+      const indent = line.search(/\S/);
+      if (indent < baseIndent) break;
+      parts.push(trimmed);
+      i++;
+    }
+    const value = mode === '>' ? parts.join(' ') : parts.join('\n');
+    return { value, nextIndex: i };
+  }
+
+  renderContent(text: string): string {
+    const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const urlRegex = /(https?:\/\/[^\s<>"'\u3000-\u303f\uff00-\uffef\u4e00-\u9fff，；：）】」』》]+)/g;
+    return escaped.replace(urlRegex, (url) => {
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+    });
   }
 
   parseScalar(val: string): any {
