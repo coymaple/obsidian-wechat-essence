@@ -19,6 +19,21 @@
 .wechat-header h4 { margin: 0; color: var(--text-normal); }
 .wechat-date { font-size: 0.85em; color: var(--text-muted); }
 
+/* 元信息栏 */
+.wechat-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.wechat-tag {
+  font-size: 0.8em;
+  color: var(--text-muted);
+  background-color: var(--background-modifier-border);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
 /* 消息行 */
 .wechat-message-row {
   display: flex;
@@ -42,6 +57,7 @@
   border-radius: 8px;
   max-width: 80%;
   position: relative;
+  margin-left: 0;
 }
 
 .wechat-meta {
